@@ -36,8 +36,32 @@
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.2);
       margin-bottom: 16px;
     }
-    header h1 { margin: 0 0 4px 0; font-size: 1.55rem; }
-    header p { margin: 0; font-size: 0.98rem; opacity: 0.95; }
+    header h1 { margin: 0 0 10px 0; font-size: 1.55rem; }
+    .clinic-name-input {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px dashed rgba(255, 255, 255, 0.8);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      width: 100%;
+      max-width: 520px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .clinic-name-input::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .clinic-name-input:focus {
+      background: rgba(255, 255, 255, 0.26);
+      border-style: solid;
+    }
+    .edit-hint {
+      font-size: 0.8rem;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
 
     .card {
       background: var(--card);
@@ -84,7 +108,7 @@
       color: var(--primary-dark);
       font-size: 0.95rem;
     }
-    input[type="text"], input[type="date"], input[type="number"] {
+    input[type="text"]:not(.clinic-name-input), input[type="date"], input[type="number"] {
       width: 100%;
       padding: 11px 12px;
       border: 1.5px solid var(--border);
@@ -92,7 +116,7 @@
       font-size: 1rem;
       outline: none;
     }
-    input:focus { border-color: var(--primary); }
+    input:not(.clinic-name-input):focus { border-color: var(--primary); }
     .hint {
       font-size: 0.84rem;
       color: var(--muted);
@@ -196,12 +220,19 @@
     }
     @media print {
       body { background: #fff; padding: 0; }
-      .btn-row, .input-card { display: none !important; }
+      .btn-row, .input-card, .edit-hint { display: none !important; }
       header {
         background: #fff !important;
         color: #000 !important;
         border: 1px solid #000;
         box-shadow: none;
+        padding: 12px;
+      }
+      .clinic-name-input {
+        background: transparent !important;
+        border: none !important;
+        color: #000 !important;
+        font-size: 1.25rem;
       }
       th { background: #e2e8f0 !important; color: #000 !important; }
     }
@@ -211,7 +242,14 @@
   <div class="container">
     <header>
       <h1>EDD ক্যালকুলেটর ও ANC ভিজিট সিডিউল</h1>
-      <p>ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</p>
+      <input
+        type="text"
+        id="clinicNameInput"
+        class="clinic-name-input"
+        value="ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা"
+        placeholder="আপনার ক্লিনিকের নাম লিখুন..."
+      />
+      <div class="edit-hint">(আপনার ক্লিনিকের নাম বসাতে উপরের নামের ওপর ক্লিক করে এডিট করুন)</div>
     </header>
 
     <div class="card input-card">
@@ -321,6 +359,16 @@
   </div>
 
   <script>
+    const CLINIC_NAME_KEY = "edd_calc_clinic_name";
+    const clinicNameInput = document.getElementById("clinicNameInput");
+    const savedClinicName = localStorage.getItem(CLINIC_NAME_KEY);
+    if (savedClinicName) {
+      clinicNameInput.value = savedClinicName;
+    }
+    clinicNameInput.addEventListener("input", () => {
+      localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
+    });
+
     let currentMode = "lmp";
     const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
 
