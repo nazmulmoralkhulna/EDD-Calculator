@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ওষুধের স্টক ম্যানেজমেন্ট ও লেজার অ্যাপ - ভাগবা কমিউনিটি ক্লিনিক</title>
+    <!-- Google Font: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Number input arrows cleanup */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+        /* Print Styles for clean A4 Reporting */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+            th, td {
+                border: 1px solid #cbd5e1 !important;
+                padding: 4px 6px !important;
+                text-align: center;
+            }
+            td.text-left {
+                text-align: left !important;
+            }
+            input.inline-edit {
+                border: none !important;
+                background: transparent !important;
+                text-align: center !important;
+                width: auto !important;
+                padding: 0 !important;
+                font-weight: 600;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-teal-700 via-emerald-700 to-teal-800 text-white shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3 text-center md:text-left">
+                <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide">ওষুধের স্টক ম্যানেজমেন্ট ও লেজার অ্যাপ</h1>
+                    <p class="text-teal-100 text-sm sm:text-base">ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="exportToCSV()" class="flex items-center gap-1.5 bg-white text-teal-800 hover:bg-teal-50 px-3.5 py-2 rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    CSV ডাউনলোড
+                </button>
+                <button onclick="window.print()" class="flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white px-3.5 py-2 rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    প্রিন্ট রিপোর্ট
+                </button>
+                <button onclick="openResetModal()" class="flex items-center gap-1.5 bg-rose-600/90 hover:bg-rose-700 text-white px-3.5 py-2 rounded-lg text-sm font-semibold shadow-sm transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    রিসেট
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Print Header (Visible only when printing) -->
+    <div class="hidden print-only text-center mb-4">
+        <h2 class="text-xl font-bold text-slate-900">ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</h2>
+        <p class="text-sm font-medium text-slate-700">ওষুধের স্টক রেজিস্টার ও বিতরণ রিপোর্ট (২২ প্রকার EDCL ওষুধ)</p>
+        <p class="text-xs text-slate-600 mt-1" id="print-date"></p>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full flex-grow">
+
+        <!-- Summary Dashboard Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-6 no-print">
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">মোট ওষুধের ধরন</span>
+                <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-2xl sm:text-3xl font-bold text-teal-700" id="dash-types">২২</span>
+                    <span class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-medium">EDCL</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">মোট বর্তমান ও প্রাপ্ত</span>
+                <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-2xl sm:text-3xl font-bold text-slate-800" id="dash-total">0</span>
+                    <span class="text-xs text-slate-400">ইউনিট</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">মোট খরচ (বিতরণ)</span>
+                <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-2xl sm:text-3xl font-bold text-amber-600" id="dash-used">0</span>
+                    <span class="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full font-medium">খরচ</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">মোট অবশিষ্ট স্টক</span>
+                <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-2xl sm:text-3xl font-bold text-emerald-700" id="dash-remaining">0</span>
+                    <span class="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">মজুদ</span>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between col-span-2 lg:col-span-1">
+                <span class="text-slate-500 text-xs sm:text-sm font-medium">লো-স্টক সতর্কতা</span>
+                <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-2xl sm:text-3xl font-bold text-rose-600" id="dash-lowstock">0</span>
+                    <span class="text-xs text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full font-medium">সতর্কতা</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs & Search Bar -->
+        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 mb-4 no-print">
+            <div class="inline-flex bg-slate-200/80 p-1 rounded-xl">
+                <button id="tab-btn-stock" onclick="switchTab('stock')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-800 shadow-sm cursor-pointer">
+                    স্টক তালিকা (২২)
+                </button>
+                <button id="tab-btn-ledger" onclick="switchTab('ledger')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-center gap-1.5">
+                    স্টক লেজার / হিস্ট্রি
+                    <span id="ledger-count-badge" class="bg-teal-600 text-white text-xs px-1.5 py-0.5 rounded-full hidden">0</span>
+                </button>
+            </div>
+
+            <div class="relative w-full sm:w-72" id="search-container">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-4 w-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input type="text" id="search-input" oninput="renderTable()" placeholder="ওষুধের নাম দিয়ে খুঁজুন..." class="w-full pl-9 pr-3 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 shadow-sm">
+            </div>
+        </div>
+
+        <!-- TAB 1: Stock Table -->
+        <div id="tab-stock" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-teal-50 text-teal-900 font-semibold border-b border-teal-100">
+                        <tr>
+                            <th class="py-3 px-2 sm:px-3 text-center w-12">ক্রমিক</th>
+                            <th class="py-3 px-3 min-w-[220px]">ওষুধের নাম ও মাত্রা</th>
+                            <th class="py-3 px-2 text-center w-20">ইউনিট</th>
+                            <th class="py-3 px-2 text-center w-24">বর্তমান স্টক</th>
+                            <th class="py-3 px-2 text-center w-24">প্রাপ্ত মেডিসিন</th>
+                            <th class="py-3 px-2 text-center w-24 bg-teal-100/50">মোট</th>
+                            <th class="py-3 px-2 text-center w-24">খরচ</th>
+                            <th class="py-3 px-2 text-center w-28 bg-emerald-50">অবশিষ্ট স্টক</th>
+                            <th class="py-3 px-3 text-center w-36 no-print">দ্রুত এন্ট্রি</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicine-table-body" class="divide-y divide-slate-100">
+                        <!-- Dynamically Populated -->
+                    </tbody>
+                    <tfoot class="bg-slate-50 font-bold text-slate-800 border-t-2 border-slate-200">
+                        <tr>
+                            <td colspan="3" class="py-3 px-4 text-right">সর্বমোট:</td>
+                            <td class="py-3 px-2 text-center" id="foot-current">0</td>
+                            <td class="py-3 px-2 text-center" id="foot-received">0</td>
+                            <td class="py-3 px-2 text-center bg-teal-100/40" id="foot-total">0</td>
+                            <td class="py-3 px-2 text-center text-amber-700" id="foot-used">0</td>
+                            <td class="py-3 px-2 text-center text-emerald-700 bg-emerald-50/70" id="foot-remaining">0</td>
+                            <td class="py-3 px-2 no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 2: Stock Ledger / History -->
+        <div id="tab-ledger" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+            <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <div>
+                    <h3 class="font-bold text-slate-800 text-base">স্টক যোগ ও খরচের হিস্ট্রি (লেজার)</h3>
+                    <p class="text-xs text-slate-500">সাম্প্রতিক সকল দ্রুত এন্ট্রি এখানে সংরক্ষিত থাকে। ভুল হলে 'বাতিল' বাটনে ক্লিক করে পূর্বের অবস্থায় ফিরিয়ে নিতে পারবেন।</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                        <tr>
+                            <th class="py-3 px-4">তারিখ ও সময়</th>
+                            <th class="py-3 px-4">ওষুধের নাম</th>
+                            <th class="py-3 px-3 text-center">ধরন</th>
+                            <th class="py-3 px-3 text-center">পরিমাণ</th>
+                            <th class="py-3 px-4">মন্তব্য / নোট</th>
+                            <th class="py-3 px-4 text-center w-24">অ্যাকশন</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledger-table-body" class="divide-y divide-slate-100">
+                        <!-- Dynamically Populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Print Footer Signatures -->
+        <div class="hidden print-only mt-12 pt-4">
+            <div class="flex justify-between text-sm text-slate-800 px-8">
+                <div class="text-center">
+                    <div class="border-t border-slate-500 w-44 mb-1"></div>
+                    <p class="font-semibold">প্রস্তুতকারী (CHCP)</p>
+                    <p class="text-xs">ভাগবা কমিউনিটি ক্লিনিক</p>
+                </div>
+                <div class="text-center">
+                    <div class="border-t border-slate-500 w-44 mb-1"></div>
+                    <p class="font-semibold">তদারককারী কর্মকর্তা</p>
+                    <p class="text-xs">উপজেলা স্বাস্থ্য কমপ্লেক্স, কয়রা</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-4 px-4 text-center text-xs sm:text-sm text-slate-600 no-print">
+        <p class="font-medium">প্রস্তুতকারক: এসেনসিয়াল ড্রাগস্ কোম্পানী লিমিটেড (EDCL) | ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</p>
+        <p class="text-slate-400 text-xs mt-1">সকল তথ্য আপনার ব্রাউজারে অফলাইনে স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে।</p>
+    </footer>
+
+    <!-- Quick Action Modal (+ Add / - Distribute) -->
+    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden transform transition-all">
+            <div id="modal-header" class="px-5 py-4 bg-teal-700 text-white flex justify-between items-center">
+                <h3 class="text-lg font-bold" id="modal-title">স্টক এন্ট্রি</h3>
+                <button onclick="closeActionModal()" class="text-white/80 hover:text-white cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <form id="action-form" onsubmit="submitQuickAction(event)" class="p-5 space-y-4">
+                <div>
+                    <p class="text-xs text-slate-500">নির্বাচিত ওষুধ</p>
+                    <p class="font-bold text-slate-800 text-base" id="modal-med-name"></p>
+                    <p class="text-xs text-teal-700 mt-0.5" id="modal-med-stock"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">পরিমাণ <span class="text-rose-500">*</span></label>
+                        <input type="number" id="modal-qty" min="1" required class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-base font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">তারিখ</label>
+                        <input type="date" id="modal-date" required class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">মন্তব্য / নোট (ঐচ্ছিক)</label>
+                    <input type="text" id="modal-note" placeholder="যেমন: দৈনিক রোগী বিতরণ / নতুন চালান" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeActionModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer">বাতিল</button>
+                    <button type="submit" id="modal-submit-btn" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm cursor-pointer">সংরক্ষণ করুন</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-5 text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">ডেটা রিসেট করবেন?</h3>
+            <p class="text-sm text-slate-600 mt-1">এটি আপনার সকল বর্তমান হিসাব ও লেজার মুছে ফেলে সরকারি কার্টনের ডিফল্ট ২২টি ওষুধের তালিকা ফিরিয়ে আনবে।</p>
+            <div class="flex justify-center gap-3 mt-5">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer">না, থাক</button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold cursor-pointer">হ্যাঁ, রিসেট করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-800 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-opacity duration-300 no-print"></div>
+
+    <script>
+        // Exact 22 EDCL Medicines from the government carton
+        const DEFAULT_MEDICINES = [
+            { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: 120, used: 0 },
+            { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 1000, used: 0 },
+            { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
+            { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
+            { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
+            { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট", current: 0, received: 3000, used: 0 },
+            { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 50, used: 0 },
+            { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 1000, used: 0 },
+            { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
+            { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 3000, used: 0 },
+            { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
+            { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
+            { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
+            { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
+            { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
+            { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল", current: 0, received: 70, used: 0 },
+            { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: 10, used: 0 },
+            { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
+            { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব", current: 0, received: 30, used: 0 },
+            { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার", current: 0, received: 3, used: 0 },
+            { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: 24, used: 0 },
+            { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট", current: 0, received: 440, used: 0 }
+        ];
+
+        const STORAGE_KEY_MEDS = 'bhagba_cc_medicines_v1';
+        const STORAGE_KEY_LEDGER = 'bhagba_cc_ledger_v1';
+
+        let medicines = [];
+        let ledger = [];
+        let activeModalMedId = null;
+        let activeModalType = 'add'; // 'add' or 'use'
+
+        // Helper: Convert English digits to Bengali
+        function toBn(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, d => bnDigits[d]);
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            try {
+                const savedMeds = localStorage.getItem(STORAGE_KEY_MEDS);
+                medicines = savedMeds ? JSON.parse(savedMeds) : JSON.parse(JSON.stringify(DEFAULT_MEDICINES));
+                const savedLedger = localStorage.getItem(STORAGE_KEY_LEDGER);
+                ledger = savedLedger ? JSON.parse(savedLedger) : [];
+            } catch (e) {
+                medicines = JSON.parse(JSON.stringify(DEFAULT_MEDICINES));
+                ledger = [];
+            }
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY_MEDS, JSON.stringify(medicines));
+                localStorage.setItem(STORAGE_KEY_LEDGER, JSON.stringify(ledger));
+            } catch (e) {
+                showToast('সংরক্ষণে সমস্যা হয়েছে!');
+            }
+        }
+
+        // Show subtle toast message
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Calculate Low Stock Threshold based on received/total
+        function isLowStock(med) {
+            const total = med.current + med.received;
+            const remaining = total - med.used;
+            if (total === 0) return true;
+            // Threshold: remaining <= 20% of total OR remaining <= 5 for small items
+            return remaining <= 0 || remaining <= Math.max(2, Math.floor(total * 0.2));
+        }
+
+        // Update Inline Input Value
+        function updateInline(id, field, value) {
+            const med = medicines.find(m => m.id === id);
+            if (!med) return;
+            const numVal = Math.max(0, parseInt(value, 10) || 0);
+            med[field] = numVal;
+            saveData();
+            updateTotalsAndDashboard();
+
+            // Update only the row's calculated cells to keep input focus smooth
+            const total = med.current + med.received;
+            const remaining = total - med.used;
+            const totalCell = document.getElementById(`row-total-${id}`);
+            const remCell = document.getElementById(`row-rem-${id}`);
+            if (totalCell) totalCell.textContent = toBn(total);
+            if (remCell) {
+                remCell.innerHTML = renderRemainingBadge(med, remaining);
+            }
+        }
+
+        function renderRemainingBadge(med, remaining) {
+            const low = isLowStock(med);
+            if (remaining <= 0) {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">${toBn(remaining)} (শেষ)</span>`;
+            } else if (low) {
+                return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${toBn(remaining)} (কম)</span>`;
+            }
+            return `<span class="font-bold text-emerald-700">${toBn(remaining)}</span>`;
+        }
+
+        // Render main medicine table
+        function renderTable() {
+            const tbody = document.getElementById('medicine-table-body');
+            const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            tbody.innerHTML = '';
+
+            const filtered = medicines.filter(m => m.name.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-500">কোনো ওষুধ খুঁজে পাওয়া যায়নি।</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(med => {
+                const total = med.current + med.received;
+                const remaining = total - med.used;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-teal-50/30 transition";
+                tr.innerHTML = `
+                    <td class="py-2.5 px-2 text-center font-medium text-slate-500">${toBn(med.id)}</td>
+                    <td class="py-2.5 px-3 font-medium text-slate-800 text-left">${med.name}</td>
+                    <td class="py-2.5 px-2 text-center text-slate-600 text-xs">${med.unit}</td>
+                    <td class="py-2 px-1.5 text-center">
+                        <input type="number" min="0" value="${med.current}" onchange="updateInline(${med.id}, 'current', this.value)" oninput="updateInline(${med.id}, 'current', this.value)" class="inline-edit w-16 sm:w-20 text-center py-1 px-1 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-medium text-slate-800">
+                    </td>
+                    <td class="py-2 px-1.5 text-center">
+                        <input type="number" min="0" value="${med.received}" onchange="updateInline(${med.id}, 'received', this.value)" oninput="updateInline(${med.id}, 'received', this.value)" class="inline-edit w-16 sm:w-20 text-center py-1 px-1 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 bg-white font-medium text-slate-800">
+                    </td>
+                    <td class="py-2.5 px-2 text-center font-bold text-teal-800 bg-teal-50/40" id="row-total-${med.id}">${toBn(total)}</td>
+                    <td class="py-2 px-1.5 text-center">
+                        <input type="number" min="0" value="${med.used}" onchange="updateInline(${med.id}, 'used', this.value)" oninput="updateInline(${med.id}, 'used', this.value)" class="inline-edit w-16 sm:w-20 text-center py-1 px-1 border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 bg-amber-50/30 font-medium text-amber-800">
+                    </td>
+                    <td class="py-2.5 px-2 text-center bg-emerald-50/40" id="row-rem-${med.id}">
+                        ${renderRemainingBadge(med, remaining)}
+                    </td>
+                    <td class="py-2 px-2 text-center no-print">
+                        <div class="inline-flex items-center gap-1.5">
+                            <button onclick="openActionModal(${med.id}, 'add')" title="স্টক যোগ করুন" class="px-2 py-1 rounded-lg bg-teal-100 text-teal-800 hover:bg-teal-200 text-xs font-bold transition cursor-pointer">+ যোগ</button>
+                            <button onclick="openActionModal(${med.id}, 'use')" title="খরচ রেকর্ড করুন" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200 text-xs font-bold transition cursor-pointer">- খরচ</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            updateTotalsAndDashboard();
+        }
+
+        // Update Dashboard Cards & Table Footer
+        function updateTotalsAndDashboard() {
+            let sumCurrent = 0, sumReceived = 0, sumTotal = 0, sumUsed = 0, sumRemaining = 0, lowCount = 0;
+
+            medicines.forEach(med => {
+                const total = med.current + med.received;
+                const rem = total - med.used;
+                sumCurrent += med.current;
+                sumReceived += med.received;
+                sumTotal += total;
+                sumUsed += med.used;
+                sumRemaining += rem;
+                if (isLowStock(med)) lowCount++;
+            });
+
+            document.getElementById('dash-types').textContent = toBn(medicines.length);
+            document.getElementById('dash-total').textContent = toBn(sumTotal);
+            document.getElementById('dash-used').textContent = toBn(sumUsed);
+            document.getElementById('dash-remaining').textContent = toBn(sumRemaining);
+            document.getElementById('dash-lowstock').textContent = toBn(lowCount);
+
+            document.getElementById('foot-current').textContent = toBn(sumCurrent);
+            document.getElementById('foot-received').textContent = toBn(sumReceived);
+            document.getElementById('foot-total').textContent = toBn(sumTotal);
+            document.getElementById('foot-used').textContent = toBn(sumUsed);
+            document.getElementById('foot-remaining').textContent = toBn(sumRemaining);
+
+            // Ledger badge
+            const badge = document.getElementById('ledger-count-badge');
+            if (ledger.length > 0) {
+                badge.textContent = toBn(ledger.length);
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Render Ledger History Table
+        function renderLedger() {
+            const tbody = document.getElementById('ledger-table-body');
+            tbody.innerHTML = '';
+
+            if (ledger.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500">এখনও কোনো দ্রুত এন্ট্রি (যোগ/খরচ) রেকর্ড করা হয়নি।</td></tr>`;
+                return;
+            }
+
+            ledger.forEach((entry, index) => {
+                const isAdd = entry.type === 'add';
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-xs text-slate-600">${entry.date}</td>
+                    <td class="py-3 px-4 font-medium text-slate-800">${entry.medName}</td>
+                    <td class="py-3 px-3 text-center">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isAdd ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">
+                            ${isAdd ? '+ যোগ' : '- খরচ'}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3 text-center font-bold ${isAdd ? 'text-teal-700' : 'text-amber-700'}">${toBn(entry.qty)} ${entry.unit}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600">${entry.note || '-'}</td>
+                    <td class="py-3 px-4 text-center">
+                        <button onclick="undoLedgerEntry(${index})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-semibold transition cursor-pointer">
+                            বাতিল (Undo)
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Switch Tabs
+        function switchTab(tab) {
+            const stockTab = document.getElementById('tab-stock');
+            const ledgerTab = document.getElementById('tab-ledger');
+            const btnStock = document.getElementById('tab-btn-stock');
+            const btnLedger = document.getElementById('tab-btn-ledger');
+            const searchContainer = document.getElementById('search-container');
+
+            if (tab === 'stock') {
+                stockTab.classList.remove('hidden');
+                ledgerTab.classList.add('hidden');
+                searchContainer.classList.remove('hidden');
+                btnStock.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-800 shadow-sm cursor-pointer";
+                btnLedger.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer flex items-center justify-center gap-1.5";
+                renderTable();
+            } else {
+                stockTab.classList.add('hidden');
+                ledgerTab.classList.remove('hidden');
+                searchContainer.classList.add('hidden');
+                btnLedger.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition bg-white text-teal-800 shadow-sm cursor-pointer flex items-center justify-center gap-1.5";
+                btnStock.className = "flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition text-slate-600 hover:text-slate-900 cursor-pointer";
+                renderLedger();
+            }
+        }
+
+        // Quick Action Modal Handlers
+        function openActionModal(medId, type) {
+            const med = medicines.find(m => m.id === medId);
+            if (!med) return;
+            activeModalMedId = medId;
+            activeModalType = type;
+
+            const modal = document.getElementById('action-modal');
+            const header = document.getElementById('modal-header');
+            const title = document.getElementById('modal-title');
+            const submitBtn = document.getElementById('modal-submit-btn');
+
+            document.getElementById('modal-med-name').textContent = med.name;
+            const rem = (med.current + med.received) - med.used;
+            document.getElementById('modal-med-stock').textContent = `বর্তমান অবশিষ্ট স্টক: ${toBn(rem)} ${med.unit}`;
+            document.getElementById('modal-qty').value = '';
+            document.getElementById('modal-note').value = '';
+            document.getElementById('modal-date').value = new Date().toISOString().split('T')[0];
+
+            if (type === 'add') {
+                header.className = "px-5 py-4 bg-teal-700 text-white flex justify-between items-center";
+                title.textContent = "নতুন স্টক যোগ করুন (+ যোগ)";
+                submitBtn.className = "px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm cursor-pointer";
+                submitBtn.textContent = "যোগ করুন";
+            } else {
+                header.className = "px-5 py-4 bg-amber-600 text-white flex justify-between items-center";
+                title.textContent = "দৈনিক খরচ / বিতরণ (- খরচ)";
+                submitBtn.className = "px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-sm cursor-pointer";
+                submitBtn.textContent = "খরচ লিখুন";
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('modal-qty').focus(), 100);
+        }
+
+        function closeActionModal() {
+            const modal = document.getElementById('action-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitQuickAction(e) {
+            e.preventDefault();
+            const med = medicines.find(m => m.id === activeModalMedId);
+            if (!med) return;
+
+            const qty = parseInt(document.getElementById('modal-qty').value, 10);
+            const date = document.getElementById('modal-date').value;
+            const note = document.getElementById('modal-note').value.trim();
+
+            if (!qty || qty <= 0) return;
+
+            if (activeModalType === 'add') {
+                med.received += qty;
+            } else {
+                med.used += qty;
+            }
+
+            ledger.unshift({
+                id: Date.now(),
+                medId: med.id,
+                medName: med.name,
+                unit: med.unit,
+                type: activeModalType,
+                qty: qty,
+                date: date,
+                note: note
+            });
+
+            saveData();
+            renderTable();
+            closeActionModal();
+            showToast(activeModalType === 'add' ? 'স্টক সফলভাবে যোগ হয়েছে!' : 'খরচ সফলভাবে রেকর্ড হয়েছে!');
+        }
+
+        // Undo a ledger entry
+        function undoLedgerEntry(index) {
+            const entry = ledger[index];
+            if (!entry) return;
+            const med = medicines.find(m => m.id === entry.medId);
+            if (med) {
+                if (entry.type === 'add') {
+                    med.received = Math.max(0, med.received - entry.qty);
+                } else {
+                    med.used = Math.max(0, med.used - entry.qty);
+                }
+            }
+            ledger.splice(index, 1);
+            saveData();
+            renderLedger();
+            updateTotalsAndDashboard();
+            showToast('এন্ট্রিটি বাতিল করে স্টক আপডেট করা হয়েছে।');
+        }
+
+        // Reset Confirmation Modal
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            medicines = JSON.parse(JSON.stringify(DEFAULT_MEDICINES));
+            ledger = [];
+            saveData();
+            renderTable();
+            renderLedger();
+            closeResetModal();
+            showToast('ডিফল্ট ২২টি ওষুধের তালিকা পুনরুদ্ধার করা হয়েছে।');
+        }
+
+        // Export to CSV with UTF-8 BOM for proper Bengali display in Excel
+        function exportToCSV() {
+            const headers = ['ক্রমিক', 'ওষুধের নাম', 'ইউনিট', 'বর্তমান স্টক', 'প্রাপ্ত মেডিসিন', 'মোট', 'খরচ', 'অবশিষ্ট স্টক'];
+            let csvContent = '\uFEFF' + headers.join(',') + '\n';
+
+            medicines.forEach(med => {
+                const total = med.current + med.received;
+                const rem = total - med.used;
+                const row = [
+                    med.id,
+                    `"${med.name.replace(/"/g, '""')}"`,
+                    `"${med.unit}"`,
+                    med.current,
+                    med.received,
+                    total,
+                    med.used,
+                    rem
+                ];
+                csvContent += row.join(',') + '\n';
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const today = new Date().toISOString().split('T')[0];
+            link.setAttribute('href', url);
+            link.setAttribute('download', `Bhagba_CC_Medicine_Stock_${today}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CSV ফাইল ডাউনলোড শুরু হয়েছে!');
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            loadData();
+            renderTable();
+            const today = new Date();
+            document.getElementById('print-date').textContent = `প্রিন্ট তারিখ: ${today.toLocaleDateString('bn-BD')}`;
+        };
+    </script>
+</body>
+</html>
