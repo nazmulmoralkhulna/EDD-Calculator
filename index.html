@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EDD ক্যালকুলেটর ও ANC ভিজিট সিডিউল</title>
+  <title>EDD ও গর্ভবতী সেবা (ANC) ক্যালকুলেটর</title>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -36,12 +36,23 @@
       box-shadow: 0 4px 14px rgba(15, 118, 110, 0.2);
       margin-bottom: 16px;
     }
-    header h1 { margin: 0 0 10px 0; font-size: 1.55rem; }
+    .gov-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+    .gov-subtitle span {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    header h1 { margin: 6px 0 10px 0; font-size: 1.55rem; }
     .clinic-name-input {
       background: rgba(255, 255, 255, 0.16);
       border: 1px dashed rgba(255, 255, 255, 0.8);
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 600;
       text-align: center;
       width: 100%;
@@ -50,9 +61,7 @@
       border-radius: 8px;
       outline: none;
     }
-    .clinic-name-input::placeholder {
-      color: rgba(255, 255, 255, 0.75);
-    }
+    .clinic-name-input::placeholder { color: rgba(255, 255, 255, 0.75); }
     .clinic-name-input:focus {
       background: rgba(255, 255, 255, 0.26);
       border-style: solid;
@@ -70,37 +79,7 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       margin-bottom: 16px;
     }
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .mode-btn {
-      padding: 10px 8px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .mode-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .mode-panel { display: none; }
-    .mode-panel.active { display: block; }
-
     .form-group { margin-bottom: 14px; }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
     label {
       display: block;
       font-weight: 600;
@@ -108,7 +87,7 @@
       color: var(--primary-dark);
       font-size: 0.95rem;
     }
-    input[type="text"]:not(.clinic-name-input), input[type="date"], input[type="number"] {
+    input[type="text"]:not(.clinic-name-input), input[type="date"] {
       width: 100%;
       padding: 11px 12px;
       border: 1.5px solid var(--border);
@@ -117,11 +96,6 @@
       outline: none;
     }
     input:not(.clinic-name-input):focus { border-color: var(--primary); }
-    .hint {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
 
     .btn-row {
       display: flex;
@@ -155,15 +129,16 @@
       margin-bottom: 16px;
     }
     .edd-highlight .label { font-size: 0.95rem; color: var(--muted); }
-    .edd-highlight .date-val {
-      font-size: 1.6rem;
+    .edd-highlight .edd-val {
+      font-size: 1.85rem;
       font-weight: 700;
       color: var(--primary-dark);
       margin-top: 4px;
     }
+
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
@@ -175,38 +150,38 @@
       text-align: center;
     }
     .stat-card .s-label { font-size: 0.85rem; color: var(--muted); }
-    .stat-card .s-val { font-size: 1.08rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
+    .stat-card .s-val { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin-top: 4px; }
 
-    h3.section-title {
-      margin: 0 0 10px 0;
-      font-size: 1.1rem;
-      color: var(--primary-dark);
-    }
     table {
       width: 100%;
       border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
     }
     th, td {
-      padding: 10px 8px;
       border: 1px solid #e2e8f0;
-      text-align: center;
-      font-size: 0.94rem;
+      padding: 10px;
+      text-align: left;
     }
     th {
       background: var(--primary);
       color: #fff;
+      font-weight: 600;
     }
     tr:nth-child(even) { background: #f8fafc; }
 
-    .note-box {
+    .advice-box {
       background: #fffbeb;
       border: 1px solid #fde68a;
       color: #92400e;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-top: 16px;
     }
+    .advice-box strong { display: block; margin-bottom: 4px; }
+
     footer {
       text-align: center;
       margin-top: 18px;
@@ -215,9 +190,6 @@
       color: #334155;
     }
 
-    @media (max-width: 520px) {
-      .mode-tabs { grid-template-columns: 1fr; }
-    }
     @media print {
       body { background: #fff; padding: 0; }
       .btn-row, .input-card, .edit-hint { display: none !important; }
@@ -234,14 +206,21 @@
         color: #000 !important;
         font-size: 1.25rem;
       }
-      th { background: #e2e8f0 !important; color: #000 !important; }
+      th {
+        background: #e2e8f0 !important;
+        color: #000 !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>EDD ক্যালকুলেটর ও ANC ভিজিট সিডিউল</h1>
+      <div class="gov-subtitle">
+        কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট<br>
+        <span>স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়</span>
+      </div>
+      <h1>EDD ও গর্ভবতী সেবা (ANC) ক্যালকুলেটর</h1>
       <input
         type="text"
         id="clinicNameInput"
@@ -254,53 +233,13 @@
 
     <div class="card input-card">
       <div class="form-group">
-        <label for="motherName">গর্ভবতী মায়ের নাম (ঐচ্ছিক)</label>
-        <input type="text" id="motherName" placeholder="যেমন: মোছাঃ ফাতেমা খাতুন" />
+        <label for="patientName">গর্ভবতী মায়ের নাম (ঐচ্ছিক)</label>
+        <input type="text" id="patientName" placeholder="যেমন: মোসাঃ আয়েশা খাতুন" />
       </div>
 
-      <label>হিসাব করার পদ্ধতি বেছে নিন:</label>
-      <div class="mode-tabs">
-        <button type="button" class="mode-btn active" onclick="switchMode('lmp', this)">LMP তারিখ দিয়ে</button>
-        <button type="button" class="mode-btn" onclick="switchMode('months', this)">মাস ও দিন দিয়ে</button>
-        <button type="button" class="mode-btn" onclick="switchMode('weeks', this)">সপ্তাহ ও দিন দিয়ে</button>
-      </div>
-
-      <!-- Mode 1: LMP -->
-      <div id="panel-lmp" class="mode-panel active">
-        <div class="form-group">
-          <label for="lmpDate">শেষ মাসিকের প্রথম দিন (LMP)</label>
-          <input type="date" id="lmpDate" />
-        </div>
-      </div>
-
-      <!-- Mode 2: Months & Days -->
-      <div id="panel-months" class="mode-panel">
-        <div class="two-col">
-          <div class="form-group">
-            <label for="inputMonths">কত মাস</label>
-            <input type="number" id="inputMonths" min="0" max="10" placeholder="যেমন: 5" />
-          </div>
-          <div class="form-group">
-            <label for="inputMonthDays">কত দিন</label>
-            <input type="number" id="inputMonthDays" min="0" max="29" placeholder="যেমন: 10" />
-          </div>
-        </div>
-        <div class="hint">উদাহরণ: কেউ যদি বলে "আজ ৫ মাস ১০ দিন", তবে মাসে <strong>5</strong> এবং দিনে <strong>10</strong> লিখুন (১ মাস = ৩০ দিন ধরে হিসাব করা হবে)।</div>
-      </div>
-
-      <!-- Mode 3: Weeks & Days -->
-      <div id="panel-weeks" class="mode-panel">
-        <div class="two-col">
-          <div class="form-group">
-            <label for="inputWeeks">কত সপ্তাহ</label>
-            <input type="number" id="inputWeeks" min="0" max="42" placeholder="যেমন: 22" />
-          </div>
-          <div class="form-group">
-            <label for="inputWeekDays">কত দিন</label>
-            <input type="number" id="inputWeekDays" min="0" max="6" placeholder="যেমন: 3" />
-          </div>
-        </div>
-        <div class="hint">উদাহরণ: কেউ যদি বলে "২২ সপ্তাহ ৩ দিন", তবে সপ্তাহে <strong>22</strong> এবং দিনে <strong>3</strong> লিখুন।</div>
+      <div class="form-group">
+        <label for="lmpDate">শেষ মাসিকের প্রথম তারিখ (LMP)</label>
+        <input type="date" id="lmpDate" />
       </div>
 
       <div class="btn-row">
@@ -310,29 +249,29 @@
     </div>
 
     <div class="card result-box" id="resultBox">
-      <div id="printMotherName" style="text-align:center; font-weight:700; font-size:1.1rem; margin-bottom:10px; display:none;"></div>
+      <div id="printPatientName" style="text-align:center; font-weight:700; font-size:1.1rem; margin-bottom:10px; display:none;"></div>
 
       <div class="edd-highlight">
         <div class="label">সম্ভাব্য প্রসবের তারিখ (EDD)</div>
-        <div class="date-val" id="eddOutput">—</div>
+        <div class="edd-val" id="eddOutput">—</div>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="s-label" id="lmpLabel">LMP তারিখ</div>
+          <div class="s-label">শেষ মাসিকের তারিখ (LMP)</div>
           <div class="s-val" id="lmpOutput">—</div>
         </div>
         <div class="stat-card">
-          <div class="s-label">বর্তমান গর্ভকালীন বয়স</div>
+          <div class="s-label">বর্তমান গর্ভকাল (GA)</div>
           <div class="s-val" id="gaOutput">—</div>
         </div>
         <div class="stat-card">
-          <div class="s-label">বর্তমান ট্রাইমেস্টার</div>
+          <div class="s-label">বর্তমান ত্রৈমাসিক</div>
           <div class="s-val" id="trimesterOutput">—</div>
         </div>
       </div>
 
-      <h3 class="section-title">ANC চেকআপের সম্ভাব্য সময়সূচি</h3>
+      <h3 style="margin: 12px 0 6px 0; color: var(--primary-dark); font-size: 1.05rem;">গর্ভকালীন ৪টি ANC ভিজিটের সম্ভাব্য সময়সূচি:</h3>
       <table>
         <thead>
           <tr>
@@ -344,8 +283,9 @@
         <tbody id="ancTableBody"></tbody>
       </table>
 
-      <div class="note-box">
-        পরামর্শ: মাস ও দিন দিয়ে হিসাব করলে তা আনুমানিক হয় (১ মাস = ৩০ দিন ধরে)। সঠিক তারিখ নিশ্চিত করতে সম্ভব হলে আল্ট্রাসনোগ্রাফি রিপোর্ট (USG) যাচাই করুন এবং প্রতিটি ভিজিটে ওজন, রক্তচাপ ও বিপদচিহ্ন পরীক্ষা করুন।
+      <div class="advice-box">
+        <strong>জরুরি পরামর্শ ও MMS নির্দেশনা:</strong>
+        নিয়মিত পুষ্টিকর খাবার গ্রহণ করুন এবং কমপক্ষে ৪টি গর্ভকালীন চেকআপ (ANC) সম্পন্ন করুন। MMS ট্যাবলেট ও ক্যালসিয়াম ট্যাবলেট একই সাথে না খেয়ে কমপক্ষে ২ ঘণ্টার বিরতি দিয়ে খাবেন এবং MMS-এর সাথে আলাদা করে আয়রন-ফলিক এসিড (IFA) খাবেন না। যেকোনো বিপদ চিহ্ন (রক্তপাত, খিঁচুনি, তীব্র মাথাব্যথা, ঝাপসা দেখা, তীব্র জ্বর বা বাচ্চার নড়াচড়া কমে যাওয়া) দেখা দিলে দ্রুত নিকটস্থ স্বাস্থ্যকেন্দ্রে যোগাযোগ করুন।
       </div>
 
       <div class="btn-row">
@@ -369,93 +309,68 @@
       localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
     });
 
-    let currentMode = "lmp";
     const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const bnMonths = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
+      "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
 
-    function toBn(num) {
-      return String(num).replace(/\d/g, d => bnDigits[d]);
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => bnDigits[d]);
     }
+
     function formatDateBn(dateObj) {
-      const opts = { year: "numeric", month: "long", day: "numeric" };
-      return dateObj.toLocaleDateString("bn-BD", opts);
-    }
-    function addDays(date, days) {
-      const d = new Date(date.getTime());
-      d.setDate(d.getDate() + days);
-      return d;
+      const d = dateObj.getDate();
+      const m = bnMonths[dateObj.getMonth()];
+      const y = dateObj.getFullYear();
+      return `${toBn(d)} ${m} ${toBn(y)}`;
     }
 
-    function switchMode(mode, btn) {
-      currentMode = mode;
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("panel-" + mode).classList.add("active");
+    function addDays(dateObj, days) {
+      const res = new Date(dateObj);
+      res.setDate(res.getDate() + days);
+      return res;
     }
 
     function calculateEDD() {
+      const lmpVal = document.getElementById("lmpDate").value;
+      if (!lmpVal) {
+        alert("অনুগ্রহ করে শেষ মাসিকের প্রথম তারিখ (LMP) নির্বাচন করুন।");
+        return;
+      }
+
+      const lmp = new Date(lmpVal + "T00:00:00");
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
-      let lmp = null;
-      let diffDays = 0;
-
-      if (currentMode === "lmp") {
-        const lmpVal = document.getElementById("lmpDate").value;
-        if (!lmpVal) {
-          alert("অনুগ্রহ করে শেষ মাসিকের প্রথম দিন (LMP) নির্বাচন করুন।");
-          return;
-        }
-        lmp = new Date(lmpVal + "T00:00:00");
-        diffDays = Math.floor((today - lmp) / (1000 * 60 * 60 * 24));
-        document.getElementById("lmpLabel").textContent = "LMP তারিখ";
-      } else if (currentMode === "months") {
-        const m = parseInt(document.getElementById("inputMonths").value, 10) || 0;
-        const d = parseInt(document.getElementById("inputMonthDays").value, 10) || 0;
-        if (m === 0 && d === 0) {
-          alert("অনুগ্রহ করে মাস বা দিনের সংখ্যা লিখুন (যেমন: ৫ মাস ১০ দিন)।");
-          return;
-        }
-        diffDays = (m * 30) + d;
-        lmp = addDays(today, -diffDays);
-        document.getElementById("lmpLabel").textContent = "আনুমানিক LMP";
-      } else if (currentMode === "weeks") {
-        const w = parseInt(document.getElementById("inputWeeks").value, 10) || 0;
-        const d = parseInt(document.getElementById("inputWeekDays").value, 10) || 0;
-        if (w === 0 && d === 0) {
-          alert("অনুগ্রহ করে সপ্তাহ বা দিনের সংখ্যা লিখুন (যেমন: ২২ সপ্তাহ ৩ দিন)।");
-          return;
-        }
-        diffDays = (w * 7) + d;
-        lmp = addDays(today, -diffDays);
-        document.getElementById("lmpLabel").textContent = "আনুমানিক LMP";
-      }
-
       const edd = addDays(lmp, 280);
-      let gaText = "";
-      let trimesterText = "";
+      const diffMs = today - lmp;
+      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      let gaText = "—";
+      let trimesterText = "—";
 
       if (diffDays < 0) {
-        gaText = "ভবিষ্যৎ তারিখ দেওয়া হয়েছে";
+        gaText = "ভবিষ্যৎ তারিখ";
         trimesterText = "—";
       } else {
         const weeks = Math.floor(diffDays / 7);
         const days = diffDays % 7;
         gaText = `${toBn(weeks)} সপ্তাহ ${toBn(days)} দিন`;
 
-        if (weeks < 13) trimesterText = "১ম ট্রাইমেস্টার";
-        else if (weeks < 27) trimesterText = "২য় ট্রাইমেস্টার";
-        else if (weeks <= 42) trimesterText = "৩য় ট্রাইমেস্টার";
-        else trimesterText = "মেয়াদোত্তীর্ণ (দ্রুত রেফার করুন)";
+        if (weeks < 13) trimesterText = "১ম ত্রৈমাসিক";
+        else if (weeks < 27) trimesterText = "২য় ত্রৈমাসিক";
+        else if (weeks <= 42) trimesterText = "৩য় ত্রৈমাসিক";
+        else trimesterText = "মেয়াদোত্তীর্ণ (Post-dated)";
       }
 
-      const motherName = document.getElementById("motherName").value.trim();
-      const printMotherEl = document.getElementById("printMotherName");
-      if (motherName) {
-        printMotherEl.style.display = "block";
-        printMotherEl.textContent = `গর্ভবতী মায়ের নাম: ${motherName}`;
+      const patientName = document.getElementById("patientName").value.trim();
+      const printNameEl = document.getElementById("printPatientName");
+      if (patientName) {
+        printNameEl.style.display = "block";
+        printNameEl.textContent = `নাম: ${patientName}`;
       } else {
-        printMotherEl.style.display = "none";
+        printNameEl.style.display = "none";
       }
 
       document.getElementById("eddOutput").textContent = formatDateBn(edd);
@@ -464,30 +379,27 @@
       document.getElementById("trimesterOutput").textContent = trimesterText;
 
       const visits = [
-        { name: "ANC-1 (১ম ভিজিট)", weekLabel: "১৬ সপ্তাহের মধ্যে", days: 112 },
-        { name: "ANC-2 (২য় ভিজিট)", weekLabel: "২৪–২৮ সপ্তাহ", days: 182 },
-        { name: "ANC-3 (৩য় ভিজিট)", weekLabel: "৩২ সপ্তাহ", days: 224 },
-        { name: "ANC-4 (৪র্থ ভিজিট)", weekLabel: "৩৬ সপ্তাহ", days: 252 }
+        { name: "১ম ANC ভিজিট", range: "১৬ সপ্তাহের মধ্যে", days: 112 },
+        { name: "২য় ANC ভিজিট", range: "২৪–২৮ সপ্তাহ", days: 182 },
+        { name: "৩য় ANC ভিজিট", range: "৩২ সপ্তাহ", days: 224 },
+        { name: "৪র্থ ANC ভিজিট", range: "৩৬ সপ্তাহ", days: 252 }
       ];
 
-      document.getElementById("ancTableBody").innerHTML = visits.map(v => `
-        <tr>
-          <td><strong>${v.name}</strong></td>
-          <td>${v.weekLabel}</td>
-          <td>${formatDateBn(addDays(lmp, v.days))}</td>
-        </tr>
-      `).join("");
+      const tbody = document.getElementById("ancTableBody");
+      tbody.innerHTML = "";
+      visits.forEach(v => {
+        const vDate = addDays(lmp, v.days);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${v.name}</td><td>${v.range}</td><td>${formatDateBn(vDate)}</td>`;
+        tbody.appendChild(tr);
+      });
 
       document.getElementById("resultBox").style.display = "block";
     }
 
     function resetForm() {
-      document.getElementById("motherName").value = "";
+      document.getElementById("patientName").value = "";
       document.getElementById("lmpDate").value = "";
-      document.getElementById("inputMonths").value = "";
-      document.getElementById("inputMonthDays").value = "";
-      document.getElementById("inputWeeks").value = "";
-      document.getElementById("inputWeekDays").value = "";
       document.getElementById("resultBox").style.display = "none";
     }
   </script>
